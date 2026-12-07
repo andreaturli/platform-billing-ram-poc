@@ -1,0 +1,37 @@
+[project]
+name = "hosted-ram-poc"
+version = "0.1.0"
+description = "POC: replace the legacy path with gauge-sampled hosted RAM-hours metering"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+integration = [
+    "confluent-kafka>=2.16.2",
+    "kazoo>=2.11.0",
+    "testcontainers>=4.15.0",
+]
+
+[project.scripts]
+hosted-ram-poc = "hosted_ram_poc.demo:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hosted_ram_poc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs Docker + the integration extra (real ZooKeeper and Kafka via testcontainers)",
+]

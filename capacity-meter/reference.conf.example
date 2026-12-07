@@ -1,0 +1,32 @@
+# Typesafe Config sketch for production landing (capacity-meter namespace).
+# Map via CapacityMeterSettings.apply(ConfigFactory.load()).
+#
+# capacity-meter {
+#   contender-id = ${?HOSTNAME}
+#   tick-interval = 1m
+#   tick-initial-delay = 5s
+#   leader-latch-base-path = "/services/capacity-meter/leaders"
+#   watermark-base-path = "/services/capacity-meter/watermarks"
+#
+#   zookeeper {
+#     # ZooKeeperSettingsOps.fromConfig(...)
+#   }
+#
+#   usage-api {
+#     base-url = "https://usage-api"
+#     path = "/api/v1/usage"
+#     source-id = "capacity-meter"
+#     usage-type = "hosted.ram"
+#     manifest-usage-type = "hosted.ram.manifest"
+#     batch-size = 500
+#     timeout = 30s
+#     max-retries = 5
+#     tls {
+#       # Prefer the shared TLS context loader (PEM or PKCS12)
+#       keystore = "/etc/capacity-meter/tls/client.p12"
+#       keystore-password = "change-me"
+#       truststore = "/etc/capacity-meter/tls/ca.p12"
+#       truststore-password = "change-me"
+#     }
+#   }
+# }
